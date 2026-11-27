@@ -119,3 +119,7 @@ default = { read = "medium", question = "medium" }
 [eval.launch]
 model = ["--model", "{model}"]
 effort = ["--effort", "{effort}"]
+
+[skills]   # where it finds skills, its own order; and how a step names one
+dirs = [".claude/skills", "~/.claude/skills"]
+invoke = "/{name}"
