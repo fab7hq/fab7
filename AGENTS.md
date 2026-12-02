@@ -45,9 +45,7 @@ out and adds this tree back, by the commands each harness file in
 `products/weft/harnesses/` names:
 
 ```sh
-../weft/bin/reinstall-local plugins            # every harness, plugins only
-../weft/bin/reinstall-local plugins codex      # one harness, as its file is named
-../weft/bin/reinstall-local                    # Weft's binaries and configuration too
+../weft/bin/reinstall-local --plugin --force   # Weft Local, this tree's configuration and plugins
 ```
 
 Then restart the host. A running session keeps the skill it loaded at startup,

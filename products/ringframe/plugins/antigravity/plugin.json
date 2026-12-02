@@ -1,7 +1,7 @@
 {
   "name": "rf",
   "displayName": "RingFrame",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Reports what Antigravity is doing (working, waiting on you, turn ended) and each prompt you send, for RingFrame's Ask, Eval and Seal.",
   "author": {
     "name": "Fab7",
