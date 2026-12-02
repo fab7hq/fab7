@@ -127,7 +127,7 @@ words, with the boundaries they gave. The lead reads it first; in a team of one,
 | `input.mcp` | none | MCP servers named to the agent in each step. |
 | `execution.harness` | the team's | `claude-code`, `codex`, `grok` or `antigravity`. |
 | `execution.model`, `.effort` | the team's | Only what the person names. |
-| `execution.route` | Weft picks | `direct`: one turn. `goal`: works across turns until done. `plan`: writes a plan, which the lead approves before the agent builds it. |
+| `execution.route` | Sense picks per step, as for the person's Ask | `direct`: one turn. `goal`: works across turns until done. `plan`: writes a plan, which the lead approves before the agent builds it. |
 | `execution.repos` | `["."]` | Where it works, relative to this repository or absolute. Its pane starts in the first. |
 | `execution.needs_me` | `false` | Every step to this agent waits for the person's Send. Only if the person says so. |
 | `output.expect` | required | What each step hands back. The lead judges each report against it. |
