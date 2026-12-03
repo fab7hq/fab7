@@ -14,4 +14,4 @@ config_home = "rf"
 
 # The oldest RingFrame that runs with this release.
 [requires]
-ringframe = "0.8.0"
+ringframe = "0.8.1"
