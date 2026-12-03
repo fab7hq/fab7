@@ -62,15 +62,19 @@ Never ask about models, effort or limits unless the person brings them up: the d
   watcher that writes a note. Its triggers go to it directly. Start from `weft weave new <name> --self --yes`.
 - **A lead and agents that do the work**, when the work needs two kinds of eyes or hands. The lead never does
   the work: it hands out steps, reads reports and says when an item is ready.
-  - research: a researcher who finds and reads sources, a checker who reads each source and says what does not
-    hold;
+  - market research: a scout who maps the market, an analyst once for each rival, side by side, and a checker
+    who opens every source;
+  - content writing: a writer who drafts each post due on the calendar, an editor who reads it and changes
+    nothing;
+  - sales prospecting: a researcher who finds public facts on each new lead, a writer who drafts a first email,
+    a checker who makes sure every fact has a source;
   - software delivery: a builder who plans and builds one item, a reviewer with a clean context who reads the
     change and changes nothing;
-  - writing: a writer and an editor; operations: a watcher who finds what is wrong and a fixer.
+  - operations: a watcher who finds what is wrong and a fixer.
 - Add an agent only for work the others cannot do well. Two or three agents besides the lead is plenty.
 
-The examples are files you may read, never a menu for the person. `weft weave new <name> --template research`
-(or `software-delivery`, or `--self` for one agent) without `--yes` prints what it would write. When one is close,
+The examples are files you may read, never a menu for the person. `weft weave new <name> --template market-research`
+(or `content-writing`, `sales-prospecting`, `software-delivery`, or `--self` for one agent) without `--yes` prints what it would write. When one is close,
 write it under the team's name with `--yes` and change it.
 
 ## 5. Propose the team, then write it
