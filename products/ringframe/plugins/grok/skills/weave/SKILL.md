@@ -102,6 +102,7 @@ Each file is YAML frontmatter between `---` lines, then words. Leave out what ta
 | `on` | none | What starts work. Left out, the person sends work. |
 | `on[].every` + `say` | | Each period (`every: 1d`), types `say` into the lead, or into a team of one's agent. |
 | `on[].watch` + `every` | | Each period, runs the `watch` command in this repository and sends the lines that changed. |
+| `on[].at` + `say` | | At a time of day (`at: "15:00"`), types `say` into the lead. `zone` (`Europe/Paris`; the machine's when left out) and `days` (`[mon, tue, wed, thu, fri]`; every day when left out). |
 | `defaults.harness` | none | The harness of every agent that names none. One of the two is required. |
 | `defaults.model`, `.effort` | the harness's | For every agent that sets none. Write only what the person names. |
 | `defaults.skills` | none | Skills for every agent that lists none of its own. |
