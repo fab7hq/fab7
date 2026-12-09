@@ -1,5 +1,7 @@
 {
-  "modules": ["./turn.ts"],
+  "modules": [
+    "./turn.ts"
+  ],
   "hooks": {
     "SessionStart": [
       {
@@ -58,26 +60,6 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/weft-signal claude-code PostToolUseFailure"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/weft-signal claude-code Stop"
-          }
-        ]
-      }
-    ],
-    "StopFailure": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/weft-signal claude-code StopFailure"
           }
         ]
       }
