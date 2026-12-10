@@ -185,15 +185,17 @@ agent an `execution.harness`. The person moves an agent to another harness later
 
 **Native agents.** When the person wants the team to run inside one app, as that app's own subagents, write
 `runs: native` in the `execution` of each agent but the lead and the coach. Each runs on the lead's app, so write
-its definition where that app reads it, in this repository, from the agent's file (`description` is its `does`,
-the instructions its prompt), for each app the lead may run on:
-- Claude Code: `.claude/agents/<name>.md`, frontmatter `name` and `description`, then the prompt.
-- Codex: `.codex/agents/<name>.toml`, with `name`, `description` and `developer_instructions`.
+a thin definition where that app reads it, in this repository, for each app the lead may run on. Its
+`description` is the agent's `does`; its instructions are only the line "Do the step you are given: it says what
+to do and what to hand back." Each step carries the agent's prompt, so the agent's file stays its one source:
+- Claude Code: `.claude/agents/<name>.md`, frontmatter `name` and `description`, then that line.
+- Codex: `.codex/agents/<name>.toml`, with `name`, `description` and that line as `developer_instructions`.
 - Grok Build: `.grok/agents/<name>.md`, and Antigravity: `.agents/agents/<name>.md`, as for Claude Code. Weft starts
   their steps but cannot tell when they end there: say so to the person.
 
 Write a `model` or effort in a definition only when the person names one the lead's app offers. Write nothing else
-there: permissions are the person's. `weft weave check` names a definition that is missing.
+there: permissions are the person's. When the agent's `does` changes, change the `description` too. `weft weave
+check` names a definition that is missing.
 
 **The steps.** When the work has an order (one agent's report is the next one's input, a checker comes last), write
 it as `steps` in `team.md`, every agent but the lead and the coach once:
