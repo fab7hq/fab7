@@ -29,6 +29,15 @@
             "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok PreToolUse"
           }
         ]
+      },
+      {
+        "matcher": "spawn_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok PreToolUse"
+          }
+        ]
       }
     ],
     "Notification": [
@@ -107,6 +116,16 @@
           {
             "type": "command",
             "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok SubagentStart"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok SubagentStop"
           }
         ]
       }

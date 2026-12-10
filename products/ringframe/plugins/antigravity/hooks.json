@@ -21,6 +21,15 @@
             "command": "./hooks/weft-signal --reply '{\"decision\":\"allow\"}' antigravity PreToolUse"
           }
         ]
+      },
+      {
+        "matcher": "invoke_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./hooks/weft-signal --reply '{\"decision\":\"allow\"}' antigravity PreToolUse"
+          }
+        ]
       }
     ],
     "PostToolUse": [
