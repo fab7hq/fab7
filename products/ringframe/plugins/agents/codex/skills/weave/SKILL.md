@@ -348,6 +348,10 @@ coach's round for team <name>" here.
    - `changes`: your earlier changes, oldest first, each with its `line`, whether it was `undone`, and what went
      wrong of each kind `before` and `after` it;
    - `weft`: the defects of Weft's own you named.
+
+   Then read what lies behind the largest groups: `weft weave` gives the team's state, every item with its steps,
+   who did each and how it ended; `weft weave --step <step>` gives a step's whole reply. Find why it went wrong,
+   in what an agent was asked and what it answered, before you change anything.
 2. Decide one change, aimed at the largest group, never at the newest case alone. Where each kind is fixed:
    - `send_back` (a step to an agent on an item it already reported on): that agent's prompt or `output.expect`,
      or the lead's `# When it is done`;
