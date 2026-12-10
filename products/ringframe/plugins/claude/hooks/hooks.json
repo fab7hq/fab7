@@ -32,6 +32,15 @@
             "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/weft-signal claude-code PreToolUse"
           }
         ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/weft-signal claude-code PreToolUse"
+          }
+        ]
       }
     ],
     "PermissionRequest": [
@@ -50,6 +59,16 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/weft-signal claude-code PostToolUse"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/weft-signal claude-code SubagentStop"
           }
         ]
       }

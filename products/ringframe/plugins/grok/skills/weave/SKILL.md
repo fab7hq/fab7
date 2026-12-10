@@ -141,10 +141,11 @@ words, with the boundaries they gave. The lead reads it first; in a team of one,
 | `execution.repos` | `["."]` | Where it works, relative to this repository or absolute. Its pane starts in the first. |
 | `execution.needs_me` | `false` | Every step to this agent waits for the person's Send. Only if the person says so. |
 | `execution.changes` | none | `nothing`: the agent only reads (a reviewer, a checker, a watcher, a scout). An item whose every step went to such agents ends done, with no review. Write it whenever its prompt says it changes nothing, and only then. |
+| `execution.runs` | `pane` | `native`: the agent runs as a subagent of the lead's own app, which the lead spawns; it names no `harness` or `route`. Only when the person wants the team inside one app (step 7). |
 | `output.expect` | required | What each step hands back. The lead judges each report against it. |
 
 After the frontmatter: the agent's prompt; for the lead, its playbook. The lead and the coach take no steps, so
-they have no `route`, `repos`, `needs_me` or `changes`.
+they have no `route`, `repos`, `needs_me`, `changes` or `runs`.
 
 An example, a team with a lead that checks a board every ten minutes:
 
@@ -181,6 +182,18 @@ Read the branch's diff against its base. Change nothing.
 **One harness.** Every agent runs on the harness you are running in: write it as `defaults.harness`
 (`claude-code` for Claude Code, `codex` for Codex, `grok` for Grok Build, `antigravity` for Antigravity) and give no
 agent an `execution.harness`. The person moves an agent to another harness later, when they change the team.
+
+**Native agents.** When the person wants the team to run inside one app, as that app's own subagents, write
+`runs: native` in the `execution` of each agent but the lead and the coach. Each runs on the lead's app, so write
+its definition where that app reads it, in this repository, from the agent's file (`description` is its `does`,
+the instructions its prompt), for each app the lead may run on:
+- Claude Code: `.claude/agents/<name>.md`, frontmatter `name` and `description`, then the prompt.
+- Codex: `.codex/agents/<name>.toml`, with `name`, `description` and `developer_instructions`.
+- Grok Build: `.grok/agents/<name>.md`, and Antigravity: `.agents/agents/<name>.md`, as for Claude Code. Weft starts
+  their steps but cannot tell when they end there: say so to the person.
+
+Write a `model` or effort in a definition only when the person names one the lead's app offers. Write nothing else
+there: permissions are the person's. `weft weave check` names a definition that is missing.
 
 **The steps.** When the work has an order (one agent's report is the next one's input, a checker comes last), write
 it as `steps` in `team.md`, every agent but the lead and the coach once:

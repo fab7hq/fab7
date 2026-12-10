@@ -19,6 +19,15 @@
             "command": "\"${PLUGIN_ROOT}\"/codex/hooks/weft-signal codex PreToolUse"
           }
         ]
+      },
+      {
+        "matcher": "spawn_agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PLUGIN_ROOT}\"/codex/hooks/weft-signal codex PreToolUse"
+          }
+        ]
       }
     ],
     "PermissionRequest": [
@@ -37,6 +46,16 @@
           {
             "type": "command",
             "command": "\"${PLUGIN_ROOT}\"/codex/hooks/weft-signal codex PostToolUse"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PLUGIN_ROOT}\"/codex/hooks/weft-signal codex SubagentStop"
           }
         ]
       }
