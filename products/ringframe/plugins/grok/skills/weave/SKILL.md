@@ -54,6 +54,9 @@ Work out, in this order, and ask only what is still unclear, one question at a t
 5. **What waits for the person**: Eval and Seal always do. Ask whether any agent must wait for the person before
    each of its steps (`needs_me`) only when the work reaches past this machine (a release, a payment, a message
    to someone). Write a boundary the person states ("never push to main") into the need in their words.
+6. **Where its agents run**, for a team with a lead: inside the lead's app, as that app's own subagents (one app,
+   one provider), or each in its own pane (any app, model or provider). Use a choice question, with inside the
+   lead's app first, unless the person already named apps or providers for its agents.
 
 Never ask about models, effort or limits unless the person brings them up: the defaults hold.
 
@@ -111,7 +114,7 @@ Each file is YAML frontmatter between `---` lines, then words. Leave out what ta
 | `defaults.harness` | none | The harness of every agent that names none. One of the two is required. |
 | `defaults.model`, `.effort` | the harness's | For every agent that sets none. Write only what the person names. |
 | `defaults.skills` | none | Skills for every agent that lists none of its own. |
-| `limits.agents_at_once` | `2` | Agent panes working at once, the lead not counted. More start when one ends. |
+| `limits.agents_at_once` | `2` | Agents working at once, the lead not counted. More start when one ends. |
 | `limits.steps_per_item` | `4` | Steps in one item. A step past it is refused to the lead, which decides what next. |
 | `limits.silent_after` | `10m` | No sign of work for this long is a stall, reported to the lead. |
 | `you_decide` | `within_limits` | `each_step` makes every step wait for the person's Send. Only if the person asks. |
@@ -141,7 +144,7 @@ words, with the boundaries they gave. The lead reads it first; in a team of one,
 | `execution.repos` | `["."]` | Where it works, relative to this repository or absolute. Its pane starts in the first. |
 | `execution.needs_me` | `false` | Every step to this agent waits for the person's Send. Only if the person says so. |
 | `execution.changes` | none | `nothing`: the agent only reads (a reviewer, a checker, a watcher, a scout). An item whose every step went to such agents ends done, with no review. Write it whenever its prompt says it changes nothing, and only then. |
-| `execution.runs` | `pane` | `native`: the agent runs as a subagent of the lead's own app, which the lead spawns; it names no `harness` or `route`. Only when the person wants the team inside one app (step 7). |
+| `execution.runs` | `pane` | `native`: the agent runs as a subagent of the lead's own app, which the lead spawns; it names no `harness` or `route`. When its agents run inside the lead's app (step 3). |
 | `output.expect` | required | What each step hands back. The lead judges each report against it. |
 
 After the frontmatter: the agent's prompt; for the lead, its playbook. The lead and the coach take no steps, so
@@ -190,12 +193,21 @@ a thin definition where that app reads it, in this repository, for each app the 
 to do and what to hand back." Each step carries the agent's prompt, so the agent's file stays its one source:
 - Claude Code: `.claude/agents/<name>.md`, frontmatter `name` and `description`, then that line.
 - Codex: `.codex/agents/<name>.toml`, with `name`, `description` and that line as `developer_instructions`.
-- Grok Build: `.grok/agents/<name>.md`, and Antigravity: `.agents/agents/<name>.md`, as for Claude Code. Weft starts
-  their steps but cannot tell when they end there: say so to the person.
+- Grok Build: `.grok/agents/<name>.md`, as for Claude Code.
+- Antigravity: `.agents/agents/<name>.md`, as for Claude Code, with `tools`: an Antigravity agent without them
+  has reading tools only. `tools: [view_file, run_command]` for an agent that changes nothing, `tools: [view_file,
+  run_command, write_to_file, replace_file_content]` for one that changes files.
+
+On Grok Build and Antigravity, Weft starts the steps but cannot tell when they end: say so to the person.
 
 Write a `model` or effort in a definition only when the person names one the lead's app offers. Write nothing else
-there: permissions are the person's. When the agent's `does` changes, change the `description` too. `weft weave
-check` names a definition that is missing.
+there: what an agent may run without asking is the person's. When the agent's `does` changes, change the
+`description` too. `weft weave check` names a definition that is missing.
+
+**Switching.** An agent moves into its own pane when its `runs: native` is taken out (give it an
+`execution.harness` when it is not the default) and its definitions are deleted; it moves inside the lead's app the
+other way. When `defaults.harness` changes, write the native agents' definitions for the new app. Any agent, native
+or in a pane, may use its own app's subagents or workflows within its step: Weft counts the step, not them.
 
 **The steps.** When the work has an order (one agent's report is the next one's input, a checker comes last), write
 it as `steps` in `team.md`, every agent but the lead and the coach once:
