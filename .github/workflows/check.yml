@@ -1,5 +1,9 @@
 name: check
-on: [push, pull_request]
+# A tag is a commit main already checked: release.yml publishes it.
+on:
+  push:
+    branches: [main]
+  pull_request:
 # Reads the code and nothing else; actions are pinned to commits.
 permissions:
   contents: read
