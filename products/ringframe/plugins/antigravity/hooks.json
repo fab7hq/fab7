@@ -41,6 +41,15 @@
             "command": "./hooks/weft-signal --reply '{}' antigravity PostToolUse"
           }
         ]
+      },
+      {
+        "matcher": "invoke_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./hooks/weft-signal --reply '{}' antigravity PostToolUse"
+          }
+        ]
       }
     ],
     "Stop": [

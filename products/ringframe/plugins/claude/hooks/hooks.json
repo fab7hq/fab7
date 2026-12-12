@@ -63,6 +63,16 @@
         ]
       }
     ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/weft-signal claude-code SubagentStart"
+          }
+        ]
+      }
+    ],
     "SubagentStop": [
       {
         "hooks": [

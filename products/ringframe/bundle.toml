@@ -4,14 +4,17 @@
 # RingFrame.
 # The release version is this repository's tag, not a field here.
 #
-# A RingFrame installs the newest release whose
-# schema it reads and whose `[requires] ringframe` is not newer than itself,
-# and passes the others over. `/2` is the Rust era: a 0.0.5 core reads `/1`
-# and refuses this bundle by name.
-schema = "ringframe.bundle/2"
+# A program installs the newest release whose schema it reads, and whose
+# `[parts]` name, for each part it takes, the schema it reads that part as:
+# releases are compatible by schema, never by version. `/3` names its parts;
+# a RingFrame that reads `/2` passes it over by name.
+schema = "ringframe.bundle/3"
 product = "ringframe"
 config_home = "rf"
 
-# The oldest RingFrame that runs with this release.
-[requires]
-ringframe = "0.8.4"
+# Each part beside RingFrame's configuration, under products/, and the schema
+# of its files. A change a reader cannot read is a new schema.
+[parts]
+"weft/harnesses" = "weft.harnesses/1"
+"weft/tools" = "weft.tools/1"
+"weft/weaves" = "weft.weaves/1"

@@ -42,7 +42,8 @@ Tagged `vX.Y.Z`. A tag covers every product here, so any change — a new rule, 
 plugin fix, a new product — is one version bump. It is tagged only when this
 repository changes, so it can sit behind [Weft](https://github.com/fab7hq/weft)'s
 version. Plugins install from the default branch; a product that reads
-configuration from this repository resolves the highest tag.
+configuration from this repository resolves the highest tag whose schemas it
+reads (`products/ringframe/bundle.toml` names each part's).
 
 ## License
 

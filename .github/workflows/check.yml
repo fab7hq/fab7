@@ -70,8 +70,8 @@ jobs:
       # nothing here inspects its contents. This only proves the product can load it.
       - name: install the core this configuration is for
         # The released Rust binary, fetched and verified the way a user gets it.
-        # The Python core reads `ringframe.bundle/1` and refuses this bundle by
-        # name, which is the era boundary working rather than a failure.
+        # A bundle schema newer than the released Weft reads is refused until the
+        # Weft that reads it is released; rerun this check then.
         run: |
           set -eu
           tag=$(curl -fsSL https://api.github.com/repos/fab7hq/weft/releases/latest |
