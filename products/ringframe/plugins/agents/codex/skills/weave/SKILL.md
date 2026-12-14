@@ -299,8 +299,8 @@ Use the weave skill, in coach mode.
 
 **`output.expect`.** One or two lines, at most 200 characters, that the lead can check: what the report holds, in
 what form, and what it says when there is nothing ("Each claim its sources do not support, or that every claim
-holds"). A long result (a proposal, a report of findings) goes into a file the report names, with a few lines of
-summary.
+holds"). Weft keeps every report whole in a file and names it to later steps by its first line, so make that line
+say what the report is (a proposal by its key and version, a review by its verdict).
 
 **Limits.** Keep the defaults of `agents_at_once` and `silent_after`; raise `silent_after` to `20m` or `30m` for an
 agent that runs long builds or tests. Count `steps_per_item` from the work, never guess it: one for each step of the
@@ -318,7 +318,8 @@ reads.
    could cross.
 2. The playbook has every heading above, `# How you work` word for word, each other heading at most six lines.
 3. Each agent's prompt is at most eight lines; each `output.expect` at most 200 characters.
-4. No sentence is in two files, and no boundary is in a file whose agent cannot cross it.
+4. No sentence is in two files, but a boundary in the prompt of each agent that could cross it, and no boundary
+   is in a file whose agent cannot cross it.
 5. Each wait for the person is a `needs_me`, `starts_work` or `you_decide`, never words; work past this machine is
    its own agent with `needs_me`.
 6. `steps` names every agent but the lead and the coach, once, when the work has an order.
