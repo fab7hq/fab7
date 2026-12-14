@@ -2,7 +2,7 @@
 
 For each Weft harness file with [signal]: every hook a row names is registered in
 RingFrame's plugin hook file for that harness, with the row's tool as its matcher
-where it names one and the row's reply as its --reply; nothing else is
+where it names one (an entry matching every tool registers each) and the row's reply as its --reply; nothing else is
 registered; every entry runs the weft-signal shim with the file's id; and no
 entry runs ringframe. A hooks module the file loads (`modules`) registers the
 hooks it reports through the shim: `weft-signal`, then the id and the hook.
@@ -137,7 +137,8 @@ def check(plugins=PLUGINS, harnesses=HARNESSES):
         for row in table.get("on", []):
             if row.get("forward") == "tool" and row.get("outcome") not in ("succeeded", "failed"):
                 bad.append(f"{harness}: {row['hook']} forwards a tool with no outcome")
-            if not any(h == row["hook"] and (row.get("tool") is None or m == row.get("tool"))
+            # An entry with no matcher, or an empty one, runs for every tool.
+            if not any(h == row["hook"] and (row.get("tool") is None or not m or m == row.get("tool"))
                        for h, m in seen.get(harness, [])):
                 bad.append(f"{harness}: [signal] row {row['hook']} {row.get('tool') or ''} is not registered")
     return bad

@@ -41,6 +41,15 @@
             "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/weft-signal claude-code PreToolUse"
           }
         ]
+      },
+      {
+        "matcher": "SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/weft-signal claude-code PreToolUse"
+          }
+        ]
       }
     ],
     "PermissionRequest": [
