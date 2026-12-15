@@ -50,6 +50,15 @@
             "command": "./hooks/weft-signal --reply '{}' antigravity PostToolUse"
           }
         ]
+      },
+      {
+        "matcher": "send_message",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./hooks/weft-signal --reply '{}' antigravity PostToolUse"
+          }
+        ]
       }
     ],
     "Stop": [
