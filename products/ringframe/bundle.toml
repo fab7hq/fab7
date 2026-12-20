@@ -15,6 +15,6 @@ config_home = "rf"
 # Each part beside RingFrame's configuration, under products/, and the schema
 # of its files. A change a reader cannot read is a new schema.
 [parts]
-"weft/harnesses" = "weft.harnesses/2"
+"weft/harnesses" = "weft.harnesses/3"
 "weft/tools" = "weft.tools/1"
 "weft/weaves" = "weft.weaves/1"
