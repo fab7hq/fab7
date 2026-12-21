@@ -29,8 +29,8 @@ a wording fix must not cost a binary release.
 - The repository is released as a whole: tags are `vX.Y.Z`, semver, and cover
   every product. Do not introduce a per-product tag series.
 - Every practice rule here has a `label`, a `when` (the situation it matters
-  in) and a `family`. RingFrame refuses a catalog without them, and keeps
-  every rule id: Sense's labels name rules by id.
+  in) and a `family`. RingFrame refuses a catalog without them. Keep
+  every rule id: a recorded Ask names its rules by id.
 - Adding a practice domain is a file in `config/deltas/practices/` with a
   `description`. No code change is needed anywhere. Every domain but
   `software-development` is a pack, off until a layer switches it on.

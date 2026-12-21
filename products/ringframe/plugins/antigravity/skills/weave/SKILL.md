@@ -143,7 +143,7 @@ words, with the boundaries they gave. The lead reads it first; in a team of one,
 | `input.mcp` | none | MCP servers named to the agent in each step. |
 | `execution.harness` | the team's | `claude-code`, `codex`, `grok` or `antigravity`. |
 | `execution.model`, `.effort` | the team's | Only what the person names. |
-| `execution.route` | Sense picks per step | `direct`: one turn. `goal`: works across turns until done. `plan`: writes a plan, which the lead approves before the agent builds it. |
+| `execution.route` | `direct` | `direct`: one turn. `goal`: works across turns until done. `plan`: writes a plan, which the lead approves before the agent builds it. |
 | `execution.repos` | `["."]` | Where it works, relative to this repository or absolute. Its pane starts in the first. |
 | `execution.needs_me` | `false` | Every step to this agent waits for the person's Send. Only if the person says so. |
 | `execution.changes` | none | `nothing`: the agent only reads (a reviewer, a checker, a watcher, a scout). An item whose every step went to such agents ends done, with no review. Write it whenever its prompt says it changes nothing, and only then. |
