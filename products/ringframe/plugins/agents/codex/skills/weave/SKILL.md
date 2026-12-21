@@ -52,7 +52,8 @@ Work out, in this order, and ask only what is still unclear, one question at a t
 3. **What starts work**: the person sends it (no trigger), a time (`every`: daily, hourly), or a command whose
    output changes (`watch`: a board, a feed, a folder). Use a choice question when it is not clear.
 4. **Where it works**: this repository, or others too (`repos`).
-5. **What waits for the person**: Eval and Seal always do. Ask whether any agent must wait for the person before
+5. **What waits for the person**: nothing, unless they say so. Work is done without Eval or Seal, which the person
+   may add on a result. Ask whether any agent must wait for the person before
    each of its steps (`needs_me`) only when the work reaches past this machine (a release, a payment, a message
    to someone). Write a boundary the person states ("never push to main") into the need in their words.
 6. **Where its agents run**, for a team with a lead: inside the lead's app, as that app's own subagents (one app,
@@ -66,7 +67,7 @@ Never ask about models, effort or limits unless the person brings them up: the d
 - **One agent, no lead**, when one kind of work is done in one pass: a daily digest, a triage of new issues, a
   watcher that writes a note. Its triggers go to it directly. Start from `weft weave new <name> --self --yes`.
 - **A lead and agents that do the work**, when the work needs two kinds of eyes or hands. The lead never does
-  the work: it hands out steps, reads reports and says when an item is ready.
+  the work: it hands out steps, reads reports and says when an item is done.
   - market research: a scout who maps the market, an analyst once for each rival, side by side, and a checker
     who opens every source;
   - content writing: a writer who drafts each post due on the calendar, an editor who reads it and changes
@@ -89,7 +90,7 @@ write it under the team's name with `--yes` and change it.
 
 1. Pick a name: short, from the work, lowercase letters, digits and `-` (`competitor-research`).
 2. Say the team in plain text, a line each: its name, what it does, what starts it, each agent with what it does
-   and its harness, what waits for the person (Eval and Seal, and each `needs_me` agent with what its Send
+   and its harness, what waits for the person (each `needs_me` agent with what its Send
    approves), and `steps_per_item` with how you counted it (step 7, **Limits**).
 3. Ask with `request_user_input`: "Write this team?" with "Write it (Recommended)" and "Change something".
 4. Run `weft weave new <name> --self --yes` for one agent, or `weft weave new <name> --template <closest> --yes`
@@ -244,8 +245,9 @@ the playbook is the lead's only rules. Write these headings, in this order:
   - Judge each report against what its agent hands back.
   ```
 - `# What counts as a work item`: one item, in the team's words.
-- `# When it is done`: what must be true before the lead says it is ready, and which agent's report proves it. When
-  the team has a review, it always holds: "An item is ready only after its review has reported."
+- `# When it is done`: what must be true before the lead runs `weft ready`, and which agent's report proves it.
+  Weft refuses `weft ready` until every step asked on the item, and every one of the team's `steps`, has reported;
+  `--without <agent>` names one that failed or that the item does not need, and the words say why.
 - `# Follow-ups`: when a step goes on an item the lead already has, written as three lines from what the person said:
   - the next step in the team's order goes on its item (`weft ask <agent> --after <item>`), and a request for a
     step the order already has (a review, a closeout) is that step;
@@ -254,8 +256,8 @@ the playbook is the lead's only rules. Write these headings, in this order:
   - anything else the person asks (where it stands, a summary, a question about a report) is no step: the lead
     answers it. Separate work is a new item.
 - `# Priorities`: what goes first when several items wait.
-- `# At a limit`: what the lead does when a step is refused (split the item, say it ready with what is done and
-  what is left, or drop it), and how it says why.
+- `# At a limit`: what the lead does when a step is refused (split the item, or end it with
+  `weft ready --not-done` and what is left). Work left open at a limit is never said done.
 - `# Plans`, when an agent has `route: plan`: what makes a plan good enough to build (it names the files it
   changes, how it will be checked, what it leaves out). The lead approves a good plan and sends it back with
   what is missing otherwise.
@@ -380,7 +382,7 @@ When a round starts, Weft types a line here: "Weft: a test round of <name> start
 ## 11. Hand the team to the person
 
 Say the team in a few lines: what it does, what starts it, each agent and its harness, what the lead decides, and
-what waits for the person (Eval and Seal, and any `needs_me` agent). Then:
+what waits for the person (any `needs_me` agent). An Eval of a finished item, and a Seal on it, are theirs to add. Then:
 
 - Tell them to press **Save** beside this pane. A new team runs on its triggers from then; a change is the
   running team's from its next step. Until then a new team is a draft that never runs, and closing this pane
