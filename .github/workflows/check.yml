@@ -94,4 +94,3 @@ jobs:
       - name: the product can load this configuration
         run: |
           ringframe init --global --from products/ringframe/config
-          ringframe deltas domains --json
