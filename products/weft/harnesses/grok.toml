@@ -23,6 +23,7 @@ question = "_x.ai/ask_user_question"
 request = { command = "command", about = ["description"] }   # in a request, the command it asks for, and what is only said of it
 no_ends_turn = true   # and drops a prompt that comes just then
 plan_mode = "plan"   # a typed /plan reaches its model as words here
+plan_ready = "_x.ai/exit_plan_mode"   # its request for the person's yes to a plan
 signed_in = "/_meta/defaultAuthMethodId"   # in its first answer: null when nobody is
 lists = { at = "/_meta/modelState", efforts = "/_meta/reasoningEfforts", effort = "/_meta/reasoningEffort" }   # its models, there as well
 review = "/review"   # what a person types for its own review
