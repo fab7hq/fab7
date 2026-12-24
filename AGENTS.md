@@ -1,67 +1,40 @@
-# Fab7 marketplace agent instructions
+# Fab7 marketplace
 
-## GitHub authentication
+The plugins, harness files and team templates that Weft and RingFrame read. It holds data, not application code, and it lands on people's machines
+as it is.
 
-Before interacting with GitHub, run `gh auth status --active --hostname
-github.com`. If `0xnairb` is not the active account, run `gh auth switch
---hostname github.com --user 0xnairb` and verify again. Stop if that account
-is unavailable.
+## Layout
 
-## What this repository is
-
-The marketplace for Fab7 plugins, the source of every product's
-configuration, and the documentation for both. It contains no application
-code. `fab7hq/weft` holds the RingFrame and Weft binaries and nothing else:
-no plugins, no profiles, no catalogs.
-
-Documentation lives here rather than beside the code because it describes
-configuration and plugins, and this repository is synced rather than built —
-a wording fix must not cost a binary release.
+| Path | What it is |
+| --- | --- |
+| `products/weft/harnesses/` | What Weft knows of each harness: how to start it, what it speaks, what it does not report |
+| `products/weft/weaves/` | Team templates |
+| `products/weft/tools/` | The tunnels Weft can use |
+| `products/ringframe/plugins/` | The `rf` plugin, one folder per harness |
+| `products/ringframe/config/` | RingFrame's harness profiles |
+| `products/ringframe/bundle.toml` | Which schema each part is written in |
 
 ## Rules
 
-- A product's `config/` tree must mirror `~/.fab7/<config_home>/config/`
-  exactly. Sync is a copy; there is no path translation.
-- Only schemas are versioned (`ringframe.bundle/1`, `ringframe.profile/1`,
-  `ringframe.deltas/1`). Never add a version range or a minimum CLI version:
-  a bundle's `version` is provenance, not a compatibility rule.
-- Plugin names are unique across products.
-- The repository is released as a whole: tags are `vX.Y.Z`, semver, and cover
-  every product. Do not introduce a per-product tag series.
-- Every practice rule here has a `label`, a `when` (the situation it matters
-  in) and a `family`. RingFrame refuses a catalog without them. Keep
-  every rule id: a recorded Ask names its rules by id.
-- Adding a practice domain is a file in `config/deltas/practices/` with a
-  `description`. No code change is needed anywhere. Every domain but
-  `software-development` is a pack, off until a layer switches it on.
+- **A harness's difference belongs here,** as data any harness could state. If the code cannot read it yet, extend the schema. Never add a special case in Weft.
+- **State only what the harness does.** Check its documentation or a captured event. Write what it does not report under `gaps`.
+- **Change all four** (Claude Code, Codex, Antigravity, Grok Build), or say why one does not need it.
+- **Compatibility is by schema, not version.** A change an existing reader cannot read is a new schema in `bundle.toml`. Never add a minimum version.
+- **Grant nothing.** No permission in a plugin, skill or agent file.
+- **A hook never blocks and always exits 0,** on bad input too.
+- **`config/` is copied as it is** to `~/.fab7/rf/config/`. Never edit that copy.
+- **`config/deltas/` is only for older releases.** Do not extend it.
 
-## Testing a change locally
-
-Claude Code and Codex cache an installed plugin by its `version`, so editing a
-skill here does not reach an installed plugin until `plugin.json` changes. Do
-not bump a version for every edit. Weft's `bin/reinstall-local` (in the `weft`
-checkout beside this one) takes each harness's plugin, marketplace and cache
-out and adds this tree back, by the commands each harness file in
-`products/weft/harnesses/` names:
+## Check a change
 
 ```sh
-../weft/bin/reinstall-local --plugin --force   # Weft Local, this tree's configuration and plugins
+python3 .github/scripts/hooks_match_signal.py        # the plugins' hooks match the harness files
+python3 .github/scripts/test_hooks_match_signal.py
 ```
 
-Then restart the host. A running session keeps the skill it loaded at startup,
-which is the most common reason an edit appears not to have landed.
+`.github/workflows/check.yml` runs these and the rest. To try a change in Weft, use `bin/reinstall-local --plugin --force` from the
+[weft](https://github.com/fab7hq/weft) repository, then start a new session. A running session keeps the plugin it began with.
 
-Claude Code can also load a plugin straight from the tree for one session,
-which picks up edits with `/reload-plugins` and no reinstall:
+## Releases
 
-```sh
-claude --plugin-dir "$PWD/products/ringframe/plugins/claude"
-```
-
-Bump `plugin.json` and the marketplace entry only when publishing.
-
-## Before tagging
-
-CI must be green: manifests parse, every `source` path exists, plugin names
-are unique, every `schema:` is one the current CLI reads, and the catalog
-selection tests pass.
+One tag, `vX.Y.Z`, covers everything here. Change a plugin's `version` only when releasing. Release this repository before a Weft that needs it.
