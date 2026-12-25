@@ -184,6 +184,7 @@ output:
 ---
 
 Read the branch's diff against its base. Change nothing.
+Say which existing tests the change takes away or weakens. One that the request does not ask to lose is wrong.
 ```
 
 ## 7. Write the words
@@ -279,8 +280,10 @@ does nothing: the lead decides by itself).
 - Every new item waits: `starts_work: false`. Every step waits: `you_decide: each_step`. Only when the person asks.
 
 **Each agent's prompt.** At most eight lines: how to do the work, and what never to do (a reviewer or checker:
-"Change nothing", with `execution.changes: nothing`). Weft adds the step's words, the skills, tools and MCP servers, the line that tells it to decide
-by itself and say what it decided, and what to hand back: do not repeat them.
+"Change nothing", with `execution.changes: nothing`). One that reviews code also gets the last line of the reviewer
+above, word for word: without it, a reviewer sees that a test was removed and lets it go. Weft adds the step's
+words, the skills, tools and MCP servers, the line that tells it to decide by itself and say what it decided, and
+what to hand back: do not repeat them.
 
 **Boundaries.** A boundary the person states ("never push to main", "these repos are read-only") goes once, where
 it can be crossed: in the prompt of each agent that could cross it (an agent with `changes: nothing` needs no
