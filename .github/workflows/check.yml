@@ -70,6 +70,11 @@ jobs:
       - name: the check refuses a harness file without its received prompt
         run: python3 .github/scripts/test_hooks_match_signal.py
 
+      - name: the team templates are what the weave skill says a team is
+        run: |
+          python3 .github/scripts/templates_match_skill.py
+          python3 .github/scripts/test_templates_match_skill.py
+
       # Configuration is data that lands on a user's machine and is theirs to edit, so
       # nothing here inspects its contents. This only proves the product can load it.
       - name: install the core this configuration is for

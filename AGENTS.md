@@ -30,6 +30,8 @@ as it is.
 ```sh
 python3 .github/scripts/hooks_match_signal.py        # the plugins' hooks match the harness files
 python3 .github/scripts/test_hooks_match_signal.py
+python3 .github/scripts/templates_match_skill.py     # the team templates are what the weave skill says
+python3 .github/scripts/test_templates_match_skill.py
 ```
 
 `.github/workflows/check.yml` runs these and the rest. To try a change in Weft, use `bin/reinstall-local --plugin --force` from the
