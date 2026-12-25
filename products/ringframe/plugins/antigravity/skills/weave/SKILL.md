@@ -308,9 +308,11 @@ say what the report is (a proposal by its key and version, a review by its verdi
 
 **Limits.** Keep the defaults of `agents_at_once` and `silent_after`; raise `silent_after` to `20m` or `30m` for an
 agent that runs long builds or tests. Count `steps_per_item` from the work, never guess it: one for each step of the
-team's order an item goes through, two for each round of rework you expect on a `back` (the fix and its review again),
-and one for each time the person may send a plan or proposal back. Keep the default, `4`, when the count is lower.
-A proposer, an implementer, a reviewer and a closer, two rounds and two proposals back: 4 + 4 + 2 = `10`.
+team's order an item goes through, a `for_each` step as many times as it may run on one item, two for each round of
+rework you expect on a `back` (the fix and its review again; after a `for_each` step, for each of its runs that may
+need one), and one for each time the person may send a plan or proposal back. Keep the default, `4`, when the count
+is lower. A proposer, an implementer, a reviewer and a closer, two rounds and two proposals back: 4 + 4 + 2 = `10`.
+A scout, an analyst for each of up to five rivals and a checker, one round for two of them: 1 + 5 + 1 + 4 = `11`.
 
 **A watch.** The command must print one line per thing (one issue a line), so changed lines mean something. If
 the repository has no such command, propose one, and write a script only on the person's yes. A watch only
