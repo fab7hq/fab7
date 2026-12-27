@@ -23,7 +23,8 @@ as it is.
 - **Grant nothing.** No permission in a plugin, skill or agent file.
 - **A hook never blocks and always exits 0,** on bad input too.
 - **`config/` is copied as it is** to `~/.fab7/rf/config/`. Never edit that copy.
-- **`config/deltas/` is only for older releases.** Do not extend it.
+- **A rule goes in the agent file or the team it is for,** once a measurement has shown that it helps. A rule not yet measured is not kept here.
+- **`config/deltas/` stays empty:** Weft v0.9.0 and v0.9.1 refuse a configuration without the folder.
 
 ## Check a change
 
