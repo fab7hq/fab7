@@ -118,9 +118,8 @@ def check(plugins, templates):
         return bad
     first, rules = next(iter(skills.items()))
     bad = [f"{path}: its playbook or coach's file is not {first}'s" for path, r in skills.items() if r != rules]
-    folders = sorted(f for f in templates.iterdir() if f.is_dir())
-    if not folders:
-        bad.append(f"{templates}: no template")
+    # There may be no template; the skill's copies are held to each other all the same.
+    folders = sorted(f for f in templates.iterdir() if f.is_dir()) if templates.is_dir() else []
     for folder in folders:
         bad += [f"{folder / file}: {problem}" for file, problem in template_problems(folder, rules)]
     return bad

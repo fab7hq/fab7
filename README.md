@@ -9,7 +9,6 @@ The marketplace for Fab7 plugins. Add it once, install any Fab7 product from it.
 | `products/ringframe/plugins/` | The `rf` plugin: hooks that tell [Weft](https://docs.getfab7.com/weft/) what your coding agent is doing |
 | `products/ringframe/config/` | RingFrame's configuration: harness profiles |
 | `products/weft/harnesses/` | What [Weft](https://docs.getfab7.com/weft/) knows of each harness |
-| `products/weft/weaves/` | Team templates |
 
 Claude Code, Codex, Antigravity and Grok Build are supported.
 

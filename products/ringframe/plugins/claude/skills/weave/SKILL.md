@@ -84,10 +84,6 @@ Never ask about models, effort or limits unless the person brings them up: the d
   decisions and proposes changes; the lead never sends it a step. It is not one of the agents that do the work, and
   you never ask the person about it.
 
-The examples are files you may read, never a menu for the person. `weft weave new <name> --template market-research`
-(or `content-writing`, `sales-prospecting`, `software-delivery`, or `--self` for one agent) without `--yes` prints what it would write. When one is close,
-write it under the team's name with `--yes` and change it.
-
 ## 5. Propose the team, then write it
 
 1. Pick a name: short, from the work, lowercase letters, digits and `-` (`competitor-research`).
@@ -95,13 +91,12 @@ write it under the team's name with `--yes` and change it.
    and its harness, what waits for the person (each `needs_me` agent with what its Send
    approves), and `steps_per_item` with how you counted it (step 7, **Limits**).
 3. Ask with `AskUserQuestion`: "Write this team?" with "Write it (Recommended)" and "Change something".
-4. Run `weft weave new <name> --self --yes` for one agent, or `weft weave new <name> --template <closest> --yes`
-   for a lead and agents. If it is refused because a file is there already, never write over it: pick another
+4. Run `weft weave new <name> --self --yes`: it writes a team of one agent, `agents/agent.md`. If it is refused because a file is there already, never write over it: pick another
    name, or, if the person meant that team, change it (step 8).
 5. Edit `team.md` and each `agents/<agent>.md` to what you proposed (step 6 has the format), then hold them to
-   **Before you write** (step 7) and fix what fails before you go on. Add an agent file
-   for each new agent, and remove an agent file of the example that the team does not have. A team with a lead
-   keeps its `agents/coach.md`, or gets one (step 7).
+   **Before you write** (step 7) and fix what fails before you go on. For a team
+   with a lead, write a file for each agent, `agents/lead.md` and `agents/coach.md` (step 7), remove
+   `agents/agent.md`, and take `on` out of `team.md` unless something starts the work.
 
 ## 6. The folder's format
 

@@ -1,6 +1,6 @@
 # Fab7 marketplace
 
-The plugins, harness files and team templates that Weft and RingFrame read. It holds data, not application code, and it lands on people's machines
+The plugins and harness files that Weft and RingFrame read. It holds data, not application code, and it lands on people's machines
 as it is.
 
 ## Layout
@@ -8,7 +8,6 @@ as it is.
 | Path | What it is |
 | --- | --- |
 | `products/weft/harnesses/` | What Weft knows of each harness: how to start it, what it speaks, what it does not report |
-| `products/weft/weaves/` | Team templates |
 | `products/weft/tools/` | The tunnels Weft can use |
 | `products/ringframe/plugins/` | The `rf` plugin, one folder per harness |
 | `products/ringframe/config/` | RingFrame's harness profiles |
@@ -23,15 +22,15 @@ as it is.
 - **Grant nothing.** No permission in a plugin, skill or agent file.
 - **A hook never blocks and always exits 0,** on bad input too.
 - **`config/` is copied as it is** to `~/.fab7/rf/config/`. Never edit that copy.
-- **A rule goes in the agent file or the team it is for,** once a measurement has shown that it helps. A rule not yet measured is not kept here.
-- **`config/deltas/` stays empty:** Weft v0.9.0 and v0.9.1 refuse a configuration without the folder.
+- **No rules and no team templates** until a measurement has shown that they help. Those not yet measured are not kept here.
+- **Release after a Weft newer than v0.9.1:** v0.9.0 and v0.9.1 refuse a release without `config/deltas/practices/`, and stay on fab7 v0.9.0.
 
 ## Check a change
 
 ```sh
 python3 .github/scripts/hooks_match_signal.py        # the plugins' hooks match the harness files
 python3 .github/scripts/test_hooks_match_signal.py
-python3 .github/scripts/templates_match_skill.py     # the team templates are what the weave skill says
+python3 .github/scripts/templates_match_skill.py     # every harness's weave skill is the same, and any team template is what it says
 python3 .github/scripts/test_templates_match_skill.py
 ```
 
