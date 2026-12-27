@@ -7,7 +7,7 @@ on:
 defaults:
   harness: claude-code
 limits:
-  steps_per_item: 6
+  steps_per_item: 7
 steps:
   - researcher
   - writer

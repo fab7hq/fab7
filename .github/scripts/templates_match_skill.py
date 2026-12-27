@@ -4,8 +4,8 @@ The skill is the one source: the playbook's headings, their order and the words 
 `# How you work` are read from its **The lead's playbook**, and the coach's file from
 **The coach's file**. Every harness's copy of the skill gives the same ones. Each
 template is then held to the skill's list, **Before you write**: its need, playbook,
-prompts and `output.expect` within their sizes, and `steps` naming every agent but the
-lead and the coach.
+prompts and `output.expect` within their sizes, `steps` naming every agent but the
+lead and the coach, and `steps_per_item` with room for whole rounds of rework.
 """
 
 import pathlib
@@ -16,6 +16,8 @@ PLUGINS = pathlib.Path("products/ringframe/plugins")
 TEMPLATES = pathlib.Path("products/weft/weaves")
 HOW = "# How you work"
 PLANS = "# Plans"
+DEFAULT_LIMIT = 4
+NUMBERS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
 NEED_LINES, HEADING_LINES, PROMPT_LINES, EXPECT_CHARS = 10, 6, 8, 200
 
 
@@ -57,6 +59,23 @@ def lead_problems(body, rules, plans):
             yield f"`{heading}` has more than {HEADING_LINES} lines"
 
 
+def limit_problems(front, steps, playbook):
+    """`steps_per_item` is the team's order once, a `for_each` step as many times as the playbook lets it run, and then
+    whole rounds: a fix that can no longer be checked again is lost work."""
+    said = re.search(r"^  steps_per_item: (\d+)$", front, re.M)
+    limit = int(said[1]) if said else DEFAULT_LIMIT
+    once = len(re.findall(r"^  - ", steps, re.M))
+    for each in re.findall(r"^    for_each: ([\w-]+)$", steps, re.M):
+        most = re.search(rf"\bat most ({'|'.join(NUMBERS)}) {each}s?\b", playbook, re.I)
+        if not most:
+            yield f"its playbook does not say at most how many a `for_each: {each}` step runs for"
+            return
+        once += NUMBERS.index(most[1].lower()) - 1
+    rounds = limit - once
+    if re.search(r"^    back: ", steps, re.M) and (rounds < 2 or rounds % 2):
+        yield f"`steps_per_item` is {limit}: its order takes {once}, which leaves {rounds} for rounds of two, a fix and its check"
+
+
 def template_problems(folder, rules):
     """(file, what is wrong) for one template."""
     front, need = parts((folder / "team.md").read_text())
@@ -68,6 +87,9 @@ def template_problems(folder, rules):
     workers = [name for name in agents if name not in ("lead", "coach")]
     if sorted(listed) != workers:
         yield "team.md", f"`steps` names {sorted(listed)}, the team has {workers}"
+    elif "lead" in agents:
+        for problem in limit_problems(front, steps, agents["lead"][1]):
+            yield "team.md", problem
     plans = any(re.search(r"^  route: plan$", front, re.M) for front, _, _ in agents.values())
     for name, (front, body, whole) in agents.items():
         file = f"agents/{name}.md"

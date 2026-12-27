@@ -5,7 +5,7 @@ defaults:
   harness: claude-code
 limits:
   agents_at_once: 3
-  steps_per_item: 8
+  steps_per_item: 10
 steps:
   - scout
   - agent: analyst

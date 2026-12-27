@@ -81,6 +81,17 @@ class Templates(unittest.TestCase):
     def test_an_agent_no_step_names_is_refused(self):
         self.refused("`steps` names", team=TEAM.replace("  - weaver\n", ""))
 
+    def test_a_limit_that_leaves_half_a_round_or_none_is_refused(self):
+        limited = lambda n, steps="": TEAM.replace("steps:\n", f"limits:\n  steps_per_item: {n}\nsteps:\n").replace("  - weaver\n", f"  - agent: weaver\n{steps}" if steps else "  - weaver\n")
+        self.assertEqual(problems(team=limited(6)), [])
+        self.refused("leaves 3", team=limited(5))
+        self.refused("leaves 0", team=limited(2))
+        each = "    for_each: thread\n"
+        self.refused("at most how many", team=limited(6, each))
+        lead = LEAD.replace("Woven.", "Woven, at most three threads.")
+        self.assertEqual(problems(team=limited(6, each), lead=lead), [])
+        self.refused("leaves 1", team=limited(5, each), lead=lead)
+
     def test_a_long_prompt_need_or_expect_is_refused(self):
         self.refused("prompt has more", weaver=AGENT.format("weaver") + "x\n" * 8)
         self.refused("need has more", team=TEAM + "x\n" * 10)
