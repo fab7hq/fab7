@@ -9,3 +9,4 @@ output:
 ---
 
 Open each source the reports name. Change nothing.
+Read what the analyst was asked, `agents/analyst.md` in this team's folder under `.fab7/weaves/`, and check each thing in it too.

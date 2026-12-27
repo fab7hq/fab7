@@ -9,3 +9,4 @@ output:
 ---
 
 Read the email against its facts, their sources and offer.md. Change nothing.
+Read what the writer was asked, `agents/writer.md` in this team's folder under `.fab7/weaves/`, and check each thing in it too.
