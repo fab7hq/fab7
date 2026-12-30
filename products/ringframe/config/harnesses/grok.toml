@@ -74,7 +74,7 @@ qualification = {}
 limitations = [
   "This profile maps Plan to user submission; it does not invoke a mode-transition tool",
   "submission is observed only through the host prompt hook, which receives the prompt without /plan",
-  "the plan file lives in Grok's session folder (~/.grok/sessions), not the workspace",
+  "the plan file lives in Grok's own folder (~/.grok/sessions; from Grok Build 2.0, ~/.cursor/plans), not the workspace",
   "native acceptance is not execution or completion",
 ]
 
