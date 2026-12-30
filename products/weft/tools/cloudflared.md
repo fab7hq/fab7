@@ -46,3 +46,5 @@ program = "/path/to/cloudflared"
 - A quick tunnel's address changes each time it starts. Cloudflare means it
   for testing, with no uptime guarantee, and it answers 429 past 200 requests
   at once.
+- Cloudflare can take several minutes to publish a new address. Until then no
+  device can reach this machine.

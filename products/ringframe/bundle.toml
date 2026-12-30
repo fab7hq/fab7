@@ -16,5 +16,6 @@ config_home = "rf"
 # of its files. A change a reader cannot read is a new schema.
 [parts]
 "weft/harnesses" = "weft.harnesses/5"
+"weft/steps" = "weft.steps/1"
 "weft/tools" = "weft.tools/1"
 "weft/weaves" = "weft.weaves/1"

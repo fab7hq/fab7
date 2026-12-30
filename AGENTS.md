@@ -8,6 +8,7 @@ as it is.
 | Path | What it is |
 | --- | --- |
 | `products/weft/harnesses/` | What Weft knows of each harness: how to start it, what it speaks, what it does not report |
+| `products/weft/steps/` | The rules of the four steps a person can pick for a message |
 | `products/weft/tools/` | The tunnels Weft can use |
 | `products/ringframe/plugins/` | The `rf` plugin, one folder per harness |
 | `products/ringframe/config/` | RingFrame's harness profiles |

@@ -11,6 +11,9 @@ program = "cloudflared"
 run = ["tunnel", "--no-autoupdate", "--url", "http://127.0.0.1:{port}"]
 # Its address is the first https:// URL in its output whose host ends so.
 address = ".trycloudflare.com"
+# Each start gives an address of its own. So Weft may open a second tunnel
+# beside one whose address is not published yet, and keep the first that is.
+new_address = true
 # Said wherever Remote is on: what this tunnel can see.
 note = "traffic is decrypted at Cloudflare's edge"
 # How the person installs it, opened from Remote's setup.
