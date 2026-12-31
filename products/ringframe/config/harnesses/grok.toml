@@ -48,7 +48,7 @@ qualification = {}
 limitations = [
   "/goal is user-entered on Grok and on unless goal.enabled or GROK_GOAL turns it off",
   "This profile maps Goal to user submission in the TUI",
-  "what the prompt hook receives for a /goal submission is not measured",
+  "the prompt hook receives a /goal submission as it was typed",
   "completion is the evidence review's judgement, which reads only the evidence the agent shows",
 ]
 

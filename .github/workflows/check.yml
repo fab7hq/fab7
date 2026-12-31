@@ -48,8 +48,7 @@ jobs:
         run: |
           for h in $(find products -name '*.sh' -o -name weft-signal); do
             bash -n "$h" || exit 1
-            echo 'not json' | bash "$h" >/dev/null 2>&1
-            [ $? -le 1 ] || { echo "$h exited $?"; exit 1; }
+            echo 'not json' | bash "$h" >/dev/null 2>&1 || { echo "$h exited $?"; exit 1; }
           done
 
       # Without `weft` on PATH, the shim still answers its hook.

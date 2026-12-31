@@ -3,6 +3,8 @@
 The plugins and harness files that Weft and RingFrame read. It holds data, not application code, and it lands on people's machines
 as it is.
 
+Read [ARCHITECTURE.md](ARCHITECTURE.md) for the parts and how they work together, and [ENGINEERING.md](ENGINEERING.md) before changing a file.
+
 ## Layout
 
 | Path | What it is |
@@ -17,7 +19,7 @@ as it is.
 ## Rules
 
 - **A harness's difference belongs here,** as data any harness could state. If the code cannot read it yet, extend the schema. Never add a special case in Weft.
-- **State only what the harness does.** Check its documentation or a captured event. Write what it does not report under `gaps`.
+- **State only what the harness does.** Check its documentation or a captured event. Write what it does not report in a comment beside the part it belongs to.
 - **Change all four** (Claude Code, Codex, Antigravity, Grok Build), or say why one does not need it.
 - **Compatibility is by schema, not version.** A change an existing reader cannot read is a new schema in `bundle.toml`. Never add a minimum version.
 - **Grant nothing.** No permission in a plugin, skill or agent file.

@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok SessionStart"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok SessionStart"
           }
         ]
       }
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok UserPromptSubmit"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok UserPromptSubmit"
           }
         ]
       }
@@ -26,7 +26,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok PreToolUse"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok PreToolUse"
           }
         ]
       },
@@ -35,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok PreToolUse"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok PreToolUse"
           }
         ]
       }
@@ -45,7 +45,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok Notification"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok Notification"
           }
         ]
       }
@@ -55,7 +55,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok PostToolUse"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok PostToolUse"
           }
         ]
       }
@@ -65,7 +65,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok PostToolUseFailure"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok PostToolUseFailure"
           }
         ]
       }
@@ -75,7 +75,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok Stop"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok Stop"
           }
         ]
       }
@@ -85,7 +85,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok StopCancelled"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok StopCancelled"
           }
         ]
       }
@@ -95,7 +95,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok StopFailure"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok StopFailure"
           }
         ]
       }
@@ -105,7 +105,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok SessionEnd"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok SessionEnd"
           }
         ]
       }
@@ -115,7 +115,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok SubagentStart"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok SubagentStart"
           }
         ]
       }
@@ -125,7 +125,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${GROK_PLUGIN_ROOT}/hooks/weft-signal grok SubagentStop"
+            "command": "\"${GROK_PLUGIN_ROOT}\"/hooks/weft-signal grok SubagentStop"
           }
         ]
       }

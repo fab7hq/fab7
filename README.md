@@ -9,6 +9,7 @@ The marketplace for Fab7 plugins. Add it once, install any Fab7 product from it.
 | `products/ringframe/plugins/` | The `rf` plugin: hooks that tell [Weft](https://docs.getfab7.com/weft/) what your coding agent is doing |
 | `products/ringframe/config/` | RingFrame's configuration: harness profiles |
 | `products/weft/harnesses/` | What [Weft](https://docs.getfab7.com/weft/) knows of each harness |
+| `products/weft/tools/` | What Weft knows of each tunnel its Remote can use |
 | `products/weft/steps/` | The rules of the four steps Weft can send with a message |
 
 Claude Code, Codex, Antigravity and Grok Build are supported.
@@ -26,11 +27,15 @@ claude plugin install rf@fab7
 codex plugin marketplace add fab7hq/fab7
 codex plugin add rf@fab7
 
+# Grok Build
+grok plugin marketplace add fab7hq/fab7
+grok plugin install rf@fab7 --trust
+
 # Antigravity has no marketplace to add; it installs from this repository
 agy plugin install https://github.com/fab7hq/fab7/tree/main/products/ringframe/plugins/antigravity
 ```
 
-With [Weft](https://github.com/fab7hq/weft), the `U` view runs these for you.
+With [Weft](https://github.com/fab7hq/weft), Settings › Agent apps runs these for you.
 
 ## Docs
 

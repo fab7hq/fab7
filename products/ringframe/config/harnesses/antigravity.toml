@@ -42,7 +42,7 @@ prompt_prefix_kind = "inline"   # an agent-directed command: it expands into thi
 qualification = {}
 limitations = [
   "/goal is user-entered on Antigravity; completion is the model's own marker",
-  "no prompt hook exists: a tool that runs it observes a submission from the transcript PreInvocation names; run alone, a submission is attributed",
+  "PreInvocation carries the person's message; an older release has it only in the transcript the payload names. Run alone, a submission is attributed",
   "forced continuation ends only on the complete or the cancelled marker",
 ]
 
@@ -66,7 +66,7 @@ prompt_prefix_kind = "inline"   # an agent-directed command for this turn
 qualification = {}
 limitations = [
   "This profile maps Plan to user submission",
-  "no prompt hook exists: a tool that runs it observes a submission from the transcript PreInvocation names; run alone, a submission is attributed",
+  "PreInvocation carries the person's message; an older release has it only in the transcript the payload names. Run alone, a submission is attributed",
 ]
 
 [[capabilities]]
