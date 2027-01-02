@@ -69,6 +69,11 @@ jobs:
       - name: the check refuses a harness file without its received prompt
         run: python3 .github/scripts/test_hooks_match_signal.py
 
+      - name: every part Weft shows is told by every harness, or was looked for
+        run: |
+          python3 .github/scripts/parts_told.py
+          python3 .github/scripts/test_parts_told.py
+
       - name: the team templates are what the weave skill says a team is
         run: |
           python3 .github/scripts/templates_match_skill.py

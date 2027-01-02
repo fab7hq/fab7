@@ -15,11 +15,16 @@ Read [ARCHITECTURE.md](ARCHITECTURE.md) for the parts and how they work together
 | `products/ringframe/plugins/` | The `rf` plugin, one folder per harness |
 | `products/ringframe/config/` | RingFrame's harness profiles |
 | `products/ringframe/bundle.toml` | Which schema each part is written in |
+| `.github/parts.toml` | Every part Weft shows, and where each harness tells it |
 
 ## Rules
 
 - **A harness's difference belongs here,** as data any harness could state. If the code cannot read it yet, extend the schema. Never add a special case in Weft.
 - **State only what the harness does.** Check its documentation or a captured event. Write what it does not report in a comment beside the part it belongs to.
+- **"It does not tell this" is a claim, and needs looking in five places:** its docs, its changelog, its own commands, its protocol and its
+  hooks. Write what each said in `.github/parts.toml`, and raise it with the person. One harness that lacks what the others have is a
+  reason to look again.
+- **Before raising `verified`,** look again at each of its lines there that is not where it is told, then raise `checked` with it.
 - **Change all four** (Claude Code, Codex, Antigravity, Grok Build), or say why one does not need it.
 - **Compatibility is by schema, not version.** A change an existing reader cannot read is a new schema in `bundle.toml`. Never add a minimum version.
 - **Grant nothing.** No permission in a plugin, skill or agent file.
@@ -33,6 +38,8 @@ Read [ARCHITECTURE.md](ARCHITECTURE.md) for the parts and how they work together
 ```sh
 python3 .github/scripts/hooks_match_signal.py        # the plugins' hooks match the harness files
 python3 .github/scripts/test_hooks_match_signal.py
+python3 .github/scripts/parts_told.py                 # every part Weft shows is told by every harness, or was looked for
+python3 .github/scripts/test_parts_told.py
 python3 .github/scripts/templates_match_skill.py     # every harness's weave skill is the same, and any team template is what it says
 python3 .github/scripts/test_templates_match_skill.py
 ```
