@@ -24,7 +24,10 @@ Read [ARCHITECTURE.md](ARCHITECTURE.md) for the parts and how they work together
 - **"It does not tell this" is a claim, and needs looking in five places:** its docs, its changelog, its own commands, its protocol and its
   hooks. Write what each said in `.github/parts.toml`, and raise it with the person. One harness that lacks what the others have is a
   reason to look again.
-- **Before raising `verified`,** look again at each of its lines there that is not where it is told, then raise `checked` with it.
+- **A gap fails the check.** What a harness tells and Weft does not read is fixed, or stays only by the person's own word, written in its
+  line as `accepted`. Never write that for them.
+- **Before raising `verified`,** look again at each of its lines there that is not where it is told, then raise `checked` with it. Read the new
+  version for what it newly tells too: its changelog, its protocol's messages, its tools and its hooks. A new part gets a line for all four.
 - **Change all four** (Claude Code, Codex, Antigravity, Grok Build), or say why one does not need it.
 - **Compatibility is by schema, not version.** A change an existing reader cannot read is a new schema in `bundle.toml`. Never add a minimum version.
 - **Grant nothing.** No permission in a plugin, skill or agent file.

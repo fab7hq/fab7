@@ -32,10 +32,14 @@ class Parts(unittest.TestCase):
     def test_a_new_version_is_looked_at_again(self):
         self.assertIn("look again", faults("its protocol", checked="1")[0][0])
 
-    def test_what_is_told_and_not_read_is_a_gap_and_no_fault(self):
+    def test_a_gap_is_refused_until_the_person_accepts_it(self):
         for line in ({"unread": "a hook"}, {"open": "a flag"}, {"no": "any", **LOOKED, "changelog": "not reached: 404"}):
-            bad, gaps = faults(line)
-            self.assertEqual((bad, len(gaps)), ([], 1), line)
+            bad, accepted = faults(line)
+            self.assertEqual((len(bad), accepted), (1, []), line)
+            bad, accepted = faults({**line, "accepted": " "})
+            self.assertEqual((len(bad), accepted), (1, []), line)
+            bad, accepted = faults({**line, "accepted": "the owner, 2 January 2027"})
+            self.assertEqual((bad, len(accepted)), ([], 1), line)
 
     def test_limits_are_in_the_file_of_each_that_tells_them(self):
         parts = {"checked": {"loom": "2"}, "limits": {"loom": "loom usage --json"}}

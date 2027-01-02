@@ -1,7 +1,9 @@
 """Every part Weft shows is told by every harness, or says where it was looked for.
 
 `.github/parts.toml` has a line for each part and harness. A part nobody asked
-about is how a limit that two harnesses told all along stayed out of Weft."""
+about is how a limit that two harnesses told all along stayed out of Weft, and
+a gap that was only printed is how the others stayed: a gap is refused too,
+until it is closed or the person accepts it by name."""
 
 import pathlib
 import sys
@@ -41,10 +43,10 @@ def gaps_of(line):
 
 
 def check(parts, harnesses):
-    """The faults, and the gaps, which are no faults and are printed."""
+    """The faults, a gap nobody accepted among them, and the gaps the person accepted."""
     parts = dict(parts)
     checked = parts.pop("checked", {})
-    bad, gaps = [], []
+    bad, accepted = [], []
     for name, file in harnesses.items():
         if checked.get(name) != file.get("verified"):
             bad.append(f"{name}: verified on {file.get('verified')}, its parts were looked at on "
@@ -59,18 +61,20 @@ def check(parts, harnesses):
             line = lines[name]
             if why := wrong(line):
                 bad.append(f"{part}: {name} {why}")
-            gaps += [f"{part}: {name}: {gap}" for gap in gaps_of(line)]
+            for gap in gaps_of(line):
+                by = str(line.get("accepted", "")).strip()
+                (accepted if by else bad).append(f"{part}: {name}: {gap}" + (f" (accepted: {by})" if by else ""))
             table = TABLES.get(part)
             if table and isinstance(line, str) != (table in file):
                 bad.append(f"{part}: {name}'s file and its line disagree on [{table}]")
-    return bad, gaps
+    return bad, accepted
 
 
 def main():
     parts = tomllib.loads((ROOT / ".github/parts.toml").read_text())
     files = sorted((ROOT / "products/weft/harnesses").glob("*.toml"))
-    bad, gaps = check(parts, {f.stem: tomllib.loads(f.read_text()) for f in files})
-    print("\n".join(f"gap: {g}" for g in gaps))
+    bad, accepted = check(parts, {f.stem: tomllib.loads(f.read_text()) for f in files})
+    print("".join(f"accepted gap: {g}\n" for g in accepted), end="")
     print("\n".join(bad) or "parts OK")
     return 1 if bad else 0
 

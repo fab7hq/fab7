@@ -11,6 +11,12 @@
 #                           "not reached: why", which is a gap until it is read.
 #                           Looking at one place is not enough.
 #   { off = "why" }         it is not for this harness, by our own choice
+#
+# A gap is refused like a missing line. Only the person lets one stay, by name:
+# `accepted = "who, date"` in its line. Never write it for them.
+#
+# A part that is not listed here is not looked for. So a new version is also
+# read for what it newly tells, and a part found there is added for all four.
 
 [checked]
 claude-code = "2.1.358"
@@ -46,7 +52,7 @@ antigravity = "agy usage --json"
 claude-code = "auth status --json"
 codex = "account/read"
 grok = "whoami --format json"
-antigravity = { open = "`remote-control status` prints who is signed in while its daemon runs, and `acp` takes --gemini-dir and --app-data-dir: not tried for a second account" }
+antigravity = { no = "a second account on one machine", docs = "its ACP guide: it uses the sign-in kept by `agy`, one for the machine", changelog = "1.0 to 1.6.7: one sign-in, kept in the system's keychain", commands = "none picks an account; a session with a --gemini-dir of its own opened on the same sign-in (1.6.7)", protocol = "no method names an account", hooks = "none" }
 
 [list]   # its own list of steps
 claude-code = "its todo tools; a newer model has them only with CLAUDE_CODE_ENABLE_TODO_TOOLS=1"
@@ -58,7 +64,7 @@ antigravity = "update_steps tool call"
 claude-code = "background_tasks_changed"
 codex = "backgroundTerminals/list"
 grok = "_x.ai/task_backgrounded"
-antigravity = { open = "a dev server outlives its turn (its ACP guide), the Stop hook's fullyIdle says that something runs, and /tasks lists it in its terminal: not tried with no terminal" }
+antigravity = "a command's call that is not done when its turn ends; the same call says when it is"
 
 [stop_one]   # stop one subagent or command alone
 claude-code = "control request stop_task"
@@ -70,19 +76,19 @@ antigravity = { no = "a stop for one alone", docs = "its ACP guide has session/c
 claude-code = "task_started, task_progress, task_notification"
 codex = "its thread's events"
 grok = "subagent_spawned, subagent_finished"
-antigravity = { unread = "hooks: the spawn's PostToolUse result names the child's conversation, rootConversationId its lead, Stop its terminationReason and error" }
+antigravity = "the spawn's call, and by hook which child it started (PostToolUse) and how that one ended (its own Stop)"
 
 [wake_time]   # when something it waits for comes
-claude-code = { unread = "the first time is read from the tool's result; a later one is in the Stop hook's session_crons" }
-codex = { open = "the docs say its CLI has no schedules, and no method sets one; its protocol's schema has automations of a kind `cron` and `heartbeat`, as a tool's card: not tried which sessions offer that tool" }
-grok = { no = "a wake tool, or when a loop comes again", docs = "its guides 14 and 20: no counterpart where Weft runs it", changelog = "not reached: read for 1.0 only, no page for 2.0 opened", commands = "`automations` deploys files to a service", protocol = "no message seen; its guide says that its list is not whole", hooks = "none" }
-antigravity = { unread = "the schedule tool call's rawInput.DurationSeconds or CronExpression" }
+claude-code = "nextFireAt in the tool's result, then session_crons in the Stop hook it is asked for over the protocol"
+codex = "its `sleep` item, a pause of up to 12 hours in a turn; its docs say that the CLI has no schedules, and none of its tools sets one"
+grok = { no = "a wake tool, or when a loop comes again", docs = "its guides 14 and 20: no counterpart where Weft runs it", changelog = "2.0.5 to 2.0.31, read 2 January 2027: /loop is named once, for who may use it; no schedule and no time", commands = "`automations` deploys files to a service", protocol = "no message seen; its guide says that its list is not whole", hooks = "none" }
+antigravity = "the schedule call's DurationSeconds or CronExpression, and the PreInvocation hook as it fires"
 
 [took_it]   # the sign that a message reached the agent
 claude-code = "the message said again"
 codex = "its userMessage item"
 grok = "_x.ai/queue/changed"
-antigravity = { unread = "PreInvocation's lastUserInput, as the turn starts; Weft waits for the turn's end" }
+antigravity = "PreInvocation's lastUserInput, as the turn starts"
 
 [pictures]
 claude-code = "image in the message"
